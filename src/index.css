@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", "Noto Sans Malayalam", sans-serif;
+  --font-sans: "Inter", "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-malayalam: "Noto Sans Malayalam", "Inter", sans-serif;
+  --font-malayalam-old: "Chilanka", "Noto Serif Malayalam", Georgia, serif;
+  --font-serif-italic: "Cormorant Garamond", Georgia, serif;
+  --font-chalk: "Patrick Hand", "Architects Daughter", "Noto Sans Malayalam", cursive, sans-serif;
+  --font-chalk-script: "Caveat", "Patrick Hand", cursive, sans-serif;
+
+  --color-obsidian: #0b0b0c;
+  --color-obsidian-soft: #141416;
+  --color-obsidian-card: #18181b;
+  --color-amber-gold: #f5a623;
+  --color-amber-glow: #ffb300;
+  --color-muted-ash: #9ca3af;
+}
+
+@layer base {
+  html {
+    background-color: #0b0b0c;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0b0b0c;
+  }
+}
+
+/* Custom subtle radial spotlight matching reference background behind dish */
+.hero-spotlight {
+  background: radial-gradient(
+    circle at 50% 46%,
+    rgba(255, 180, 50, 0.08) 0%,
+    rgba(30, 26, 20, 0.35) 32%,
+    rgba(11, 11, 12, 0.96) 68%,
+    #0b0b0c 100%
+  );
+}
+
+/* Smooth fade-in edges for studio dark food photos */
+.dish-vignette-mask {
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 52%, #000 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 52%, #000 58%, transparent 98%);
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f5a623;
+}
+
+/* Authentic Kerala Thaliyola (Seasoned Palmyra Palm-Leaf Manuscript) Surface */
+.thaliyola-surface {
+  background-color: #b89154;
+  background-image:
+    /* Fine horizontal palmyra palm-leaf fiber veins */
+    repeating-linear-gradient(
+      180deg,
+      rgba(68, 38, 12, 0.055) 0px,
+      rgba(68, 38, 12, 0.055) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    /* Warm seasoned ochre center fading into smoked/charred outer edges */
+    radial-gradient(
+      ellipse 78% 72% at 50% 50%,
+      rgba(222, 192, 134, 0.9) 0%,
+      rgba(192, 152, 92, 0.85) 55%,
+      rgba(116, 72, 31, 0.92) 86%,
+      rgba(32, 16, 5, 0.98) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(42, 21, 7, 0.72) 0%,
+      transparent 14%,
+      transparent 86%,
+      rgba(42, 21, 7, 0.72) 100%
+    );
+  box-shadow:
+    inset 0 0 110px 30px rgba(22, 10, 3, 0.94),
+    inset 0 0 200px 55px rgba(68, 34, 10, 0.55);
+}
+
+.thaliyola-leaf-strip {
+  background: linear-gradient(
+    180deg,
+    rgba(224, 194, 138, 0.94) 0%,
+    rgba(206, 170, 108, 0.95) 50%,
+    rgba(182, 142, 82, 0.94) 100%
+  );
+  box-shadow:
+    0 18px 50px rgba(18, 8, 2, 0.65),
+    inset 0 0 38px rgba(72, 38, 12, 0.45);
+}
+
+.parchment-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.24'/%3E%3C/svg%3E");
+}
+
+/* Authentic Matte Slate Chalkboard Texture with Tiny Compact Grey & White Dust Grains */
+.chalkboard-surface {
+  background-color: #0b0c0e;
+  background-image:
+    radial-gradient(ellipse 75% 65% at 50% 48%, rgba(36, 40, 44, 0.42) 0%, rgba(16, 18, 20, 0.72) 58%, rgba(7, 8, 9, 0.98) 100%),
+    radial-gradient(circle at 24% 32%, rgba(255, 255, 255, 0.035) 0%, transparent 42%),
+    radial-gradient(circle at 76% 64%, rgba(220, 224, 230, 0.03) 0%, transparent 45%);
+}
+
+.chalkboard-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.75' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-0.65'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-0.65'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-0.65'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.28'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+/* Traditional Kerala Seasoned Black Earthen Mannchatty (മൺചട്ടി) Clay Vessel Texture */
+.mannchatty-vessel {
+  background-color: #141210;
+  background-image:
+    /* Subtle hand-burnished charcoal soot sheen & kiln-fired terracotta rim glow */
+    radial-gradient(
+      closest-side,
+      #050404 0%,
+      #090706 76%,
+      #1b1512 83.5%,
+      #2f2621 87.5%,
+      #463830 90.5%,
+      #2b231e 93%,
+      #1e1916 96%,
+      #0b0908 99%,
+      #000000 100%
+    ),
+    /* Classic potter's wheel concentric lathe grooves carved into the clay collar rim */
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0%,
+      transparent 84%,
+      rgba(255, 220, 190, 0.045) 84.3%,
+      rgba(0, 0, 0, 0.55) 85.1%,
+      transparent 85.6%,
+      rgba(255, 220, 190, 0.03) 88.2%,
+      rgba(0, 0, 0, 0.5) 89%,
+      transparent 89.5%,
+      rgba(255, 220, 190, 0.04) 92.2%,
+      rgba(0, 0, 0, 0.55) 93%,
+      transparent 93.6%
+    ),
+    /* Directional fire-seasoned matte charcoal highlight across the clay curve */
+    conic-gradient(
+      from 200deg at 50% 50%,
+      rgba(255, 226, 196, 0.06) 0deg,
+      rgba(0, 0, 0, 0.32) 75deg,
+      rgba(160, 108, 72, 0.08) 145deg,
+      rgba(0, 0, 0, 0.4) 225deg,
+      rgba(255, 226, 196, 0.09) 305deg,
+      rgba(255, 226, 196, 0.06) 360deg
+    );
+  box-shadow:
+    0 32px 75px rgba(0, 0, 0, 0.96),
+    0 0 0 1px rgba(255, 210, 165, 0.06),
+    inset 0 0 70px rgba(0, 0, 0, 0.96),
+    inset 0 2px 14px rgba(255, 200, 150, 0.09);
+}
+
+.mannchatty-clay-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='clay'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='4' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23clay)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Transparent Hollow Bold Outline Typography */
+.outline-text-white {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.35px rgba(255, 255, 255, 0.88);
+  paint-order: stroke fill;
+}
+
+.outline-text-amber {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.65px rgba(245, 166, 35, 0.94);
+  paint-order: stroke fill;
+}
+
+.outline-text-grey {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2.2px rgba(176, 182, 192, 0.9);
+  paint-order: stroke fill;
+}
+
+@media (min-width: 768px) {
+  .outline-text-white {
+    -webkit-text-stroke-width: 2px;
+  }
+  .outline-text-amber {
+    -webkit-text-stroke-width: 2.6px;
+  }
+  .outline-text-grey {
+    -webkit-text-stroke-width: 3.4px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .outline-text-grey {
+    -webkit-text-stroke-width: 4.2px;
+  }
+}
+
+/* Kerala Heritage Cafe Wall Plaster Surface Behind Hanging Menu Board */
+.cafe-wall-surface {
+  background-color: #141211;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(44, 38, 35, 0.72) 0%, rgba(18, 16, 16, 0.92) 65%, #0b0b0c 100%),
+    linear-gradient(180deg, #0b0b0c 0%, rgba(28, 25, 24, 0.85) 14%, rgba(36, 31, 29, 0.9) 55%, rgba(24, 21, 20, 0.96) 88%, #0b0b0c 100%);
+}
+
+/* Authentic Deep Green Restaurant Chalk Slate with Smudged Chalk Dust */
+.chalk-slate-green {
+  background-color: #17302e;
+  background-image:
+    radial-gradient(ellipse 46% 36% at 30% 42%, rgba(225, 240, 236, 0.08) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 38% at 72% 62%, rgba(215, 235, 230, 0.07) 0%, transparent 74%),
+    radial-gradient(ellipse 80% 72% at 50% 50%, rgba(31, 61, 57, 0.52) 0%, rgba(21, 45, 43, 0.88) 70%, rgba(13, 30, 29, 0.98) 100%);
+  box-shadow:
+    inset 0 0 42px rgba(5, 14, 13, 0.72),
+    inset 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* Hand-Drawn Soft Chalk Glow Texture */
+.chalk-hand {
+  font-family: var(--font-chalk);
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.25),
+    0.5px 0.8px 1px rgba(0, 0, 0, 0.38);
+}
+
+.chalk-hand-script {
+  font-family: var(--font-chalk-script);
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.25),
+    0.5px 0.8px 1px rgba(0, 0, 0, 0.38);
+}
