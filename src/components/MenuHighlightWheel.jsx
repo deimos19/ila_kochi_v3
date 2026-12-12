@@ -71,11 +71,11 @@ export default function MenuHighlightWheel({ dishes, lang }) {
       {/* Half-Page Black Overlay + Chalkboard Tiny Compact White Grains */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black via-black/92 via-[48%] to-black/25 lg:bg-gradient-to-r lg:from-black lg:via-black/95 lg:via-[46%] lg:to-black/20"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-black via-black/92 via-[50%] to-black/20 lg:bg-gradient-to-r lg:from-black lg:via-black/95 lg:via-[46%] lg:to-black/20"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 chalkboard-grain opacity-95 [mask-image:linear-gradient(to_top,black_38%,transparent_72%)] lg:[mask-image:linear-gradient(to_right,black_38%,transparent_68%)]"
+        className="pointer-events-none absolute inset-0 z-10 chalkboard-grain opacity-95 [mask-image:linear-gradient(to_bottom,black_38%,transparent_72%)] lg:[mask-image:linear-gradient(to_right,black_38%,transparent_68%)]"
       />
 
       {/* Ambient Warm Tawa Ember Glow behind the Mannchatty (Desktop only — hidden on mobile view) */}
@@ -84,9 +84,9 @@ export default function MenuHighlightWheel({ dishes, lang }) {
         className="hidden lg:block pointer-events-none absolute top-0 right-0 z-10 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(245,166,35,0.14)_0%,transparent_70%)]"
       />
 
-      {/* KERALA STYLE TRADITIONAL BLACK MANNCHATTY (Mobile: semicircle attached to right side; Desktop: quarter-circle at top-right) */}
+      {/* KERALA STYLE TRADITIONAL BLACK MANNCHATTY (Mobile: big quarter-circle pulled diagonally up from bottom-right corner; Desktop: quarter-circle at top-right) */}
       <div className="pointer-events-none absolute inset-0 lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[56%] z-20">
-        <div className="pointer-events-none absolute top-[38%] sm:top-[42%] right-0 translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] sm:h-[540px] sm:w-[540px] lg:top-0 lg:left-auto lg:right-0 lg:translate-x-1/2 lg:-translate-y-1/2 lg:h-[1080px] lg:w-[1080px] xl:h-[1240px] xl:w-[1240px]">
+        <div className="pointer-events-none absolute bottom-0 right-0 translate-x-[36%] translate-y-[36%] h-[680px] w-[680px] sm:h-[800px] sm:w-[800px] lg:top-0 lg:bottom-auto lg:left-auto lg:right-0 lg:translate-x-1/2 lg:-translate-y-1/2 lg:h-[1080px] lg:w-[1080px] xl:h-[1240px] xl:w-[1240px]">
           {/* Rotating Black Clay Mannchatty Exterior + Turned Earthen Collar & Side Ear Ridges */}
           <div
             className="pointer-events-none absolute inset-0 rounded-full mannchatty-vessel"
@@ -122,7 +122,7 @@ export default function MenuHighlightWheel({ dishes, lang }) {
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 exit={{ opacity: 0, scale: 0.94, rotate: 12 }}
                 transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-0 inset-y-0 h-full w-[56%] lg:inset-y-auto lg:left-0 lg:bottom-0 lg:h-[58%] lg:w-[58%] overflow-hidden"
+                className="absolute left-0 top-0 h-[66%] w-[66%] lg:top-auto lg:bottom-0 lg:h-[58%] lg:w-[58%] overflow-hidden"
               >
                 <img
                   src={activeDish.imageCard}
@@ -145,27 +145,24 @@ export default function MenuHighlightWheel({ dishes, lang }) {
         </div>
       </div>
 
-      {/* Mobile-only subtle left scrim so overlapping top/dish text stays sharp over the right-side pot */}
-      <div
-        aria-hidden="true"
-        className="lg:hidden pointer-events-none absolute inset-0 z-[25] bg-gradient-to-r from-black/65 via-black/25 to-transparent"
-      />
-
-      {/* LEFT / TOP CONTENT PANEL: Tawa Specials Pinned to Top on Mobile + Animated Malayalam -> English Dish Showcase */}
-      <div className="relative z-30 h-full w-full lg:w-[48%] flex flex-col justify-between text-left py-2 sm:py-4 lg:py-10">
-        {/* Left-Top Section Heading: Tawa Specials + 01 / 03 counter */}
-        <div className="flex items-baseline gap-4 pb-2 lg:pt-2">
-          <span className="font-display text-lg sm:text-2xl lg:text-3xl font-bold tracking-[0.14em] text-[#f5a623]">
+      {/* LEFT / TOP CONTENT PANEL: Pinned cleanly above enlarged bottom pot on mobile; Left col on desktop */}
+      <div className="relative z-30 h-full w-full lg:w-[48%] flex flex-col justify-start lg:justify-between text-left py-2 sm:py-4 lg:py-10">
+        {/* Top Header: Hidden "Tawa Specials" on mobile + small "1/3..3/3" counter at top-right; Desktop keeps left-top title + 01 / 03 */}
+        <div className="flex w-full items-baseline justify-end lg:justify-start gap-4 pb-2 lg:pt-2">
+          <span className="hidden lg:inline font-display text-3xl font-bold tracking-[0.14em] text-[#f5a623]">
             Tawa Specials
           </span>
-          <span className="h-[2px] w-8 bg-[#f5a623]/70 self-center" />
-          <span className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wider text-white">
+          <span className="hidden lg:block h-[2px] w-8 bg-[#f5a623]/70 self-center" />
+          <span className="lg:hidden font-display text-sm font-semibold tracking-wider text-white/90">
+            {activeIdx + 1}/{tawaDishes.length}
+          </span>
+          <span className="hidden lg:inline font-display text-4xl font-bold tracking-wider text-white">
             0{activeIdx + 1} / 0{tawaDishes.length}
           </span>
         </div>
 
         {/* Dish Showcase: Always Begins in Malayalam, then Beautifully Morphs to English */}
-        <div className="my-auto min-h-[225px] sm:min-h-[270px] lg:min-h-[300px] flex flex-col justify-center">
+        <div className="mt-4 sm:mt-6 lg:my-auto min-h-[210px] sm:min-h-[250px] lg:min-h-[300px] flex flex-col justify-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={`${activeDish.id}-${displayLang}-${stepCount}`}
@@ -173,9 +170,9 @@ export default function MenuHighlightWheel({ dishes, lang }) {
               animate={{ opacity: 1, y: 0, x: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -12, x: 18, filter: "blur(6px)" }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2 sm:mt-3"
+              className="mt-1 sm:mt-3"
             >
-              {/* Raised Button-Style Dish Tag Badge + Active Bilingual Reveal Pill */}
+              {/* Raised Button-Style Dish Tag Badge */}
               <div className="flex flex-wrap items-center gap-3">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#f5a623]/65 bg-gradient-to-r from-[#f5a623]/25 via-[#f5a623]/15 to-[#f5a623]/10 px-4 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#ffb940] shadow-[0_0_24px_rgba(245,166,35,0.22),inset_0_1px_0_rgba(255,255,255,0.18)]">
                   <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -183,16 +180,6 @@ export default function MenuHighlightWheel({ dishes, lang }) {
                     {isMlPhase ? activeDish.tagMl : activeDish.tagEn}
                   </span>
                 </div>
-
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold tracking-wider text-neutral-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-                  <span
-                    className={`h-2 w-2 rounded-full ${isMlPhase ? "bg-[#f5a623] animate-pulse" : "bg-emerald-400"
-                      }`}
-                  />
-                  <span className={isMlPhase ? "font-malayalam" : "uppercase tracking-[0.16em]"}>
-                    {isMlPhase ? "മലയാളം" : "English"}
-                  </span>
-                </span>
               </div>
 
               {/* Bigger Single-Line Animated Title (allowed to extend cleanly over right column) */}
@@ -255,7 +242,7 @@ export default function MenuHighlightWheel({ dishes, lang }) {
         </div>
 
         {/* Borderless, Background-Free Left/Right Control Arrows */}
-        <div className="mt-4 sm:mt-6 flex items-center gap-5">
+        <div className="mt-3 sm:mt-5 lg:mt-6 flex items-center gap-5">
           <button
             type="button"
             onClick={() => stepBy(-1)}

@@ -40,11 +40,6 @@ export default function Navbar({
           className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-[#0b0b0c]/45 text-white backdrop-blur-sm transition-all duration-200 hover:border-[#f5a623] hover:text-[#f5a623] active:scale-95 cursor-pointer"
         >
           <ConciergeBell className="h-[18px] w-[18px] stroke-[1.75]" />
-          {trayCount > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#f5a623] px-1 text-[10px] font-bold leading-none text-black">
-              {trayCount}
-            </span>
-          )}
         </button>
       </div>
 

@@ -79,10 +79,10 @@ export default function VideoBannerSection() {
         className="block w-full h-auto md:h-full md:object-cover md:object-center pointer-events-none select-none"
       />
 
-      {/* Balanced Dark Edge Vignette Scrim so live video shines in center while left/right/top stay sharp */}
+      {/* Balanced Dark Edge Vignette Scrim so live video shines cleanly */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[5] bg-[linear-gradient(180deg,rgba(11,11,12,0.72)_0%,rgba(11,11,12,0.18)_34%,rgba(11,11,12,0.28)_66%,rgba(11,11,12,0.88)_100%)] md:bg-[radial-gradient(ellipse_at_center,rgba(11,11,12,0.16)_28%,rgba(11,11,12,0.82)_100%)]"
+        className="pointer-events-none absolute inset-0 z-[5] bg-[linear-gradient(180deg,rgba(11,11,12,0.72)_0%,rgba(11,11,12,0.12)_32%,transparent_65%,rgba(11,11,12,0.28)_100%)] md:bg-[radial-gradient(ellipse_at_center,rgba(11,11,12,0.16)_28%,rgba(11,11,12,0.82)_100%)]"
       />
 
       {/* ILA SPECIALS Overlay */}
@@ -100,8 +100,8 @@ export default function VideoBannerSection() {
           </h2>
         </div>
 
-        {/* Left & Right Columns framing open central video */}
-        <div className="flex w-full flex-1 items-end md:items-center justify-between gap-3 sm:gap-6 pb-1 md:pb-0">
+        {/* Left & Right Columns (Desktop/Tablet only — hidden on mobile view so only ILA Specials title shows) */}
+        <div className="hidden md:flex w-full flex-1 items-center justify-between gap-6">
           {/* LEFT COLUMN: Numbered Special Item Titles */}
           <div className="w-[41%] sm:w-[36%] md:w-[26%] lg:w-[22%]">
             <ul className="flex flex-col gap-1.5 sm:gap-2.5 md:gap-3" aria-label="ILA Specials list">
