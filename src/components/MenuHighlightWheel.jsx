@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useMotionValueEvent } from "framer-motion";
 import { ArrowLeft, ArrowRight, Flame, Sparkles } from "lucide-react";
+import { fadeScaleIn, fadeSlideDown, fadeSlideLeft, fadeSlideUp } from "../utils/motionPresets";
 
 const ML_DURATION_MS = 2600;
 const TOTAL_DISH_DURATION_MS = 5800;
@@ -85,7 +86,10 @@ export default function MenuHighlightWheel({ dishes, lang }) {
       />
 
       {/* KERALA STYLE TRADITIONAL BLACK MANNCHATTY (Mobile: big quarter-circle pulled diagonally up from bottom-right corner; Desktop: quarter-circle at top-right) */}
-      <div className="pointer-events-none absolute inset-0 lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[56%] z-20">
+      <motion.div
+        {...fadeScaleIn(0.04, 0.9)}
+        className="pointer-events-none absolute inset-0 lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[56%] z-20"
+      >
         <div className="pointer-events-none absolute bottom-0 right-0 translate-x-[36%] translate-y-[36%] h-[680px] w-[680px] sm:h-[800px] sm:w-[800px] lg:top-0 lg:bottom-auto lg:left-auto lg:right-0 lg:translate-x-1/2 lg:-translate-y-1/2 lg:h-[1080px] lg:w-[1080px] xl:h-[1240px] xl:w-[1240px]">
           {/* Rotating Black Clay Mannchatty Exterior + Turned Earthen Collar & Side Ear Ridges */}
           <div
@@ -143,12 +147,15 @@ export default function MenuHighlightWheel({ dishes, lang }) {
             />
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* LEFT / TOP CONTENT PANEL: Pinned cleanly above enlarged bottom pot on mobile; Left col on desktop */}
       <div className="relative z-30 h-full w-full lg:w-[48%] flex flex-col justify-start lg:justify-between text-left py-2 sm:py-4 lg:py-10">
         {/* Top Header: Hidden "Tawa Specials" on mobile + small "1/3..3/3" counter at top-right; Desktop keeps left-top title + 01 / 03 */}
-        <div className="flex w-full items-baseline justify-end lg:justify-start gap-4 pb-2 lg:pt-2">
+        <motion.div
+          {...fadeSlideDown(0.05)}
+          className="flex w-full items-baseline justify-end lg:justify-start gap-4 pb-2 lg:pt-2"
+        >
           <span className="hidden lg:inline font-display text-3xl font-bold tracking-[0.14em] text-[#f5a623]">
             Tawa Specials
           </span>
@@ -159,10 +166,13 @@ export default function MenuHighlightWheel({ dishes, lang }) {
           <span className="hidden lg:inline font-display text-4xl font-bold tracking-wider text-white">
             0{activeIdx + 1} / 0{tawaDishes.length}
           </span>
-        </div>
+        </motion.div>
 
         {/* Dish Showcase: Always Begins in Malayalam, then Beautifully Morphs to English */}
-        <div className="mt-4 sm:mt-6 lg:my-auto min-h-[210px] sm:min-h-[250px] lg:min-h-[300px] flex flex-col justify-center">
+        <motion.div
+          {...fadeSlideLeft(0.08)}
+          className="mt-4 sm:mt-6 lg:my-auto min-h-[210px] sm:min-h-[250px] lg:min-h-[300px] flex flex-col justify-center"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={`${activeDish.id}-${displayLang}-${stepCount}`}
@@ -239,10 +249,13 @@ export default function MenuHighlightWheel({ dishes, lang }) {
               </motion.div>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
 
         {/* Borderless, Background-Free Left/Right Control Arrows */}
-        <div className="mt-3 sm:mt-5 lg:mt-6 flex items-center gap-5">
+        <motion.div
+          {...fadeSlideUp(0.14, 16)}
+          className="mt-3 sm:mt-5 lg:mt-6 flex items-center gap-5"
+        >
           <button
             type="button"
             onClick={() => stepBy(-1)}
@@ -259,7 +272,7 @@ export default function MenuHighlightWheel({ dishes, lang }) {
           >
             <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6 stroke-[1.6]" />
           </button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

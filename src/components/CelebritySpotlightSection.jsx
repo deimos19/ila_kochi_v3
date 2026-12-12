@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Clapperboard, ExternalLink, Film, Sparkles, Star } from "lucide-react";
 import { RESTAURANT_INFO } from "../data/restaurantData";
+import { EASE_SMOOTH, VIEWPORT_IN_OUT, fadeScaleIn, fadeSlideLeft, fadeSlideRight, fadeSlideUp } from "../utils/motionPresets";
 
 const SPOTLIGHT_FRAMES = [
   {
@@ -92,12 +93,16 @@ function GoogleColorLogo({ className = "h-4 w-4" }) {
 /** Continuous full-width white/silver line drawings flowing left -> right across one unified section */
 function SectionSpanningDrawings() {
   return (
-    <svg
+    <motion.svg
       viewBox="0 0 1440 760"
       fill="none"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[1] h-full w-full opacity-[0.18]"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 0.18 }}
+      viewport={VIEWPORT_IN_OUT}
+      transition={{ duration: 0.8, ease: EASE_SMOOTH }}
+      className="pointer-events-none absolute inset-0 z-[1] h-full w-full"
     >
       {/* Sweeping continuous white ribbon crossing from Left Col into Right Col */}
       <path
@@ -166,7 +171,7 @@ function SectionSpanningDrawings() {
       <circle cx="645" cy="315" r="2.5" fill="#ffffff" />
       <circle cx="885" cy="145" r="2" fill="#e2e8f0" />
       <circle cx="1175" cy="495" r="2.4" fill="#ffffff" />
-    </svg>
+    </motion.svg>
   );
 }
 
@@ -303,7 +308,10 @@ export default function CelebritySpotlightSection() {
         {/* ================= LEFT COLUMN: DIAGONAL SIGNATURE TITLE + TOP-TO-DOWN 35MM FILM REEL ================= */}
         <div className="relative lg:col-span-6 flex flex-col items-start">
           {/* Top-Left Diagonal Signature Title */}
-          <div className="relative z-20 self-start -rotate-[6deg] origin-top-left pl-1 sm:pl-2 mb-4 sm:mb-5 lg:mb-3">
+          <motion.div
+            {...fadeSlideLeft(0.05)}
+            className="relative z-20 self-start -rotate-[6deg] origin-top-left pl-1 sm:pl-2 mb-4 sm:mb-5 lg:mb-3"
+          >
             <div className="inline-flex items-center gap-2 font-display text-[10px] sm:text-xs uppercase tracking-[0.26em] text-[#f5a623]/90">
               <Clapperboard className="h-3.5 w-3.5 text-[#f5a623]" />
               <span>Cinema &amp; Social Moments</span>
@@ -337,10 +345,11 @@ export default function CelebritySpotlightSection() {
                 opacity="0.7"
               />
             </svg>
-          </div>
+          </motion.div>
 
           {/* 35mm Cinema Filmstrip Reel Viewport (Fits comfortably within 100dvh, Continuous Top -> Down Loop) */}
-          <div
+          <motion.div
+            {...fadeScaleIn(0.08, 0.94)}
             onMouseEnter={() => setIsReelPaused(true)}
             onMouseLeave={() => setIsReelPaused(false)}
             className="relative mx-auto w-full max-w-[360px] sm:max-w-[380px] h-[360px] sm:h-[410px] lg:h-[calc(100dvh-13rem)] max-h-[500px] overflow-hidden rounded-lg border border-white/20 bg-[#0d0d10] shadow-[0_24px_60px_rgba(0,0,0,0.9)] transition-colors duration-300 hover:border-white/40"
@@ -415,7 +424,7 @@ export default function CelebritySpotlightSection() {
                 </div>
               ))}
             </motion.div>
-          </div>
+          </motion.div>
         </div>
 
         {/* ================= RIGHT COLUMN: COMPACT 2-CARD HORIZONTAL AUTO-SCROLL GOOGLE REVIEWS ================= */}
@@ -425,7 +434,10 @@ export default function CelebritySpotlightSection() {
           onMouseLeave={() => setIsReviewsPaused(false)}
         >
           {/* Header & Live Google Rating Summary (White border + slate glass + white hover) */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/15 pb-4">
+          <motion.div
+            {...fadeSlideRight(0.06)}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/15 pb-4"
+          >
             <div>
               <div className="inline-flex items-center gap-2">
                 <GoogleColorLogo className="h-4 w-4" />
@@ -469,10 +481,13 @@ export default function CelebritySpotlightSection() {
               </div>
               <ExternalLink className="h-3.5 w-3.5 text-zinc-400 group-hover:text-white transition-colors" />
             </a>
-          </div>
+          </motion.div>
 
           {/* Horizontal Auto-Scrolling Window (Strictly 2 Compact Slate Glass Cards per Window) */}
-          <div className="mt-5 w-full overflow-hidden">
+          <motion.div
+            {...fadeSlideUp(0.12)}
+            className="mt-5 w-full overflow-hidden"
+          >
             <motion.div
               animate={{ x: `-${reviewPage * 100}%` }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -530,10 +545,13 @@ export default function CelebritySpotlightSection() {
                 </div>
               ))}
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Window Pagination Indicators + Direct Google Maps Link (White borders/bg/hover) */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <motion.div
+            {...fadeSlideUp(0.18, 18)}
+            className="mt-5 flex flex-wrap items-center justify-between gap-3"
+          >
             <div className="flex items-center gap-2" aria-label="Review carousel pages">
               {reviewPages.map((_, idx) => {
                 const isActive = idx === reviewPage;
@@ -563,7 +581,7 @@ export default function CelebritySpotlightSection() {
               <span>View All Reviews on Google</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

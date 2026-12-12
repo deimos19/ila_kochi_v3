@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowLeft, Star, MapPin, ExternalLink } from "lucide-react";
 import { RESTAURANT_INFO } from "../data/restaurantData";
+import { fadeScaleIn, fadeSlideLeft, fadeSlideUp } from "../utils/motionPresets";
 
 const START_DATE = new Date(2022, 8, 1, 0, 0, 0); // Sept 1, 2022
 
@@ -108,21 +109,24 @@ export default function AboutUsFlipSection() {
           {/* Tiny Compact Grey & White Chalkboard Grain Overlay */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 chalkboard-grain opacity-90" />
 
-          {/* Mobile White Sketch on Chalkboard Background (full width edge-to-edge) */}
-          <img
-            src="/images/about_us_mobile.png"
-            alt="Fort Kochi waterfront heritage sketch for mobile"
-            loading="lazy"
-            className="pointer-events-none absolute inset-0 block lg:hidden h-full w-full object-cover object-center select-none"
-          />
-
-          {/* Desktop White Sketch on Black Background */}
-          <img
-            src="/images/about_us_desktop.png"
-            alt="Fort Kochi Chinese fishing nets and waterfront heritage sketch"
-            loading="lazy"
-            className="pointer-events-none absolute inset-0 hidden lg:block h-full w-full object-cover object-center select-none"
-          />
+          {/* Mobile & Desktop Sketch Backdrop with subtle zoom-in / fade-out on scroll */}
+          <motion.div
+            {...fadeScaleIn(0, 1.04)}
+            className="pointer-events-none absolute inset-0"
+          >
+            <img
+              src="/images/about_us_mobile.png"
+              alt="Fort Kochi waterfront heritage sketch for mobile"
+              loading="lazy"
+              className="pointer-events-none absolute inset-0 block lg:hidden h-full w-full object-cover object-center select-none"
+            />
+            <img
+              src="/images/about_us_desktop.png"
+              alt="Fort Kochi Chinese fishing nets and waterfront heritage sketch"
+              loading="lazy"
+              className="pointer-events-none absolute inset-0 hidden lg:block h-full w-full object-cover object-center select-none"
+            />
+          </motion.div>
 
           {/* Subtle Dark Top & Bottom Edge Gradients for Crisp Readability */}
           <div
@@ -135,7 +139,10 @@ export default function AboutUsFlipSection() {
           />
 
           {/* TOP LEFT ONLY: White "About Us" Title + Gold Border Accent + Know More Arrow Below */}
-          <div className="relative z-20 flex w-full items-start justify-start px-5 py-6 sm:px-10 md:px-14 sm:py-8">
+          <motion.div
+            {...fadeSlideLeft(0.05)}
+            className="relative z-20 flex w-full items-start justify-start px-5 py-6 sm:px-10 md:px-14 sm:py-8"
+          >
             <div className="flex flex-col items-start gap-3">
               <div className="border-l-2 border-[#f5a623] pl-3.5 sm:pl-4">
                 <h2 className="font-display text-2xl sm:text-4xl font-bold uppercase tracking-wider text-white">
@@ -161,13 +168,14 @@ export default function AboutUsFlipSection() {
                 </motion.span>
               </button>
             </div>
-          </div>
+          </motion.div>
 
           {/* BOTTOM RIGHT VERTICAL (Mobile) / BOTTOM CENTER HORIZONTAL (Desktop): 3 Frosted Glass Cards */}
           <div className="relative z-20 ml-auto w-[212px] sm:mx-auto sm:w-full max-w-5xl px-3 pb-4 sm:px-8 sm:pb-8">
             <div className="flex flex-col gap-1.5 sm:grid sm:grid-cols-3 sm:gap-4">
               {/* Card 1: 4.0 Star Google Review */}
-              <a
+              <motion.a
+                {...fadeSlideUp(0.05)}
                 href={RESTAURANT_INFO.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -196,10 +204,11 @@ export default function AboutUsFlipSection() {
                 <p className="hidden sm:block mt-1.5 text-[11px] text-neutral-300">
                   Rated by guests on Google
                 </p>
-              </a>
+              </motion.a>
 
               {/* Card 2: Official Restaurant Address */}
-              <a
+              <motion.a
+                {...fadeSlideUp(0.12)}
                 href={RESTAURANT_INFO.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -215,10 +224,13 @@ export default function AboutUsFlipSection() {
                 <p className="mt-1 sm:mt-2 text-[9px] sm:text-xs leading-snug sm:leading-relaxed text-neutral-100 group-hover:text-white transition-colors">
                   Metro piller 350, behind unimoni, Pathadipalam, Edappally, Kochi, Ernakulam, Keralam 682024
                 </p>
-              </a>
+              </motion.a>
 
               {/* Card 3: Serving Since Sept 2022 + Live Running Experience & Analog Second-Hand Clock */}
-              <div className="flex flex-col justify-between rounded-lg sm:rounded-xl border border-white/20 bg-white/[0.06] p-2 sm:p-4 shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-md">
+              <motion.div
+                {...fadeSlideUp(0.19)}
+                className="flex flex-col justify-between rounded-lg sm:rounded-xl border border-white/20 bg-white/[0.06] p-2 sm:p-4 shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-md"
+              >
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-neutral-300">
                     Serving Since Sept 2022
@@ -293,7 +305,7 @@ export default function AboutUsFlipSection() {
                 <p className="hidden sm:block mt-1 text-[11px] text-neutral-300">
                   Live culinary journey in Kochi
                 </p>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { fadeScaleIn, fadeSlideDown, fadeSlideLeft, fadeSlideRight } from "../utils/motionPresets";
 
 const ILA_SPECIALS = [
   {
@@ -67,17 +68,22 @@ export default function VideoBannerSection() {
       className="relative w-full md:h-[100dvh] overflow-hidden bg-[#0b0b0c] p-0 m-0 leading-normal"
     >
       {/* Full-Width Looping Video (Mobile preserves video height; Desktop locks strictly to 100dvh) */}
-      <video
-        src="/images/video.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        disablePictureInPicture
-        controlsList="nodownload nofullscreen noremoteplayback"
-        className="block w-full h-auto md:h-full md:object-cover md:object-center pointer-events-none select-none"
-      />
+      <motion.div
+        {...fadeScaleIn(0, 1.04)}
+        className="h-full w-full"
+      >
+        <video
+          src="/images/video.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          controlsList="nodownload nofullscreen noremoteplayback"
+          className="block w-full h-auto md:h-full md:object-cover md:object-center pointer-events-none select-none"
+        />
+      </motion.div>
 
       {/* Balanced Dark Edge Vignette Scrim so live video shines cleanly */}
       <div
@@ -88,7 +94,10 @@ export default function VideoBannerSection() {
       {/* ILA SPECIALS Overlay */}
       <div className="absolute inset-0 z-10 flex flex-col justify-between px-4 py-5 sm:px-8 sm:py-8 md:px-14 md:py-10 lg:px-20 lg:py-12">
         {/* Top Centered Section Title */}
-        <div className="flex flex-col items-center text-center shrink-0">
+        <motion.div
+          {...fadeSlideDown(0.05)}
+          className="flex flex-col items-center text-center shrink-0"
+        >
           <span className="font-display text-[10px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#f5a623]">
             Signature Curations
           </span>
@@ -98,12 +107,15 @@ export default function VideoBannerSection() {
               Specials
             </span>
           </h2>
-        </div>
+        </motion.div>
 
         {/* Left & Right Columns (Desktop/Tablet only — hidden on mobile view so only ILA Specials title shows) */}
         <div className="hidden md:flex w-full flex-1 items-center justify-between gap-6">
           {/* LEFT COLUMN: Numbered Special Item Titles */}
-          <div className="w-[41%] sm:w-[36%] md:w-[26%] lg:w-[22%]">
+          <motion.div
+            {...fadeSlideLeft(0.1)}
+            className="w-[41%] sm:w-[36%] md:w-[26%] lg:w-[22%]"
+          >
             <ul className="flex flex-col gap-1.5 sm:gap-2.5 md:gap-3" aria-label="ILA Specials list">
               {ILA_SPECIALS.map((item, idx) => {
                 const isActive = idx === activeIndex;
@@ -137,10 +149,13 @@ export default function VideoBannerSection() {
                 );
               })}
             </ul>
-          </div>
+          </motion.div>
 
           {/* RIGHT COLUMN: Enlarged Description of Active Special Dish */}
-          <div className="w-[56%] sm:w-[54%] md:w-[40%] lg:w-[36%] flex justify-end">
+          <motion.div
+            {...fadeSlideRight(0.14)}
+            className="w-[56%] sm:w-[54%] md:w-[40%] lg:w-[36%] flex justify-end"
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeItem.id}
@@ -161,7 +176,7 @@ export default function VideoBannerSection() {
                 </p>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom Spacer on desktop so left/right columns stay centered nicely below top title */}

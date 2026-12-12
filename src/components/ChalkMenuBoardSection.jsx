@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { EASE_SMOOTH, VIEWPORT_IN_OUT, fadeScaleIn, fadeSlideDown, fadeSlideLeft, fadeSlideUp } from "../utils/motionPresets";
 
 const TAWA_SPECIALS_ITEMS = [
   { name: "CHEMMEEN ROAST", color: "#eef2ee" },
@@ -300,44 +301,56 @@ export default function ChalkMenuBoardSection() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
         {/* LEFT COLUMN: Bigger "OUR MENU" Title + Eye-Catchy Kochi Punch Sentence */}
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full lg:w-[44%] text-center lg:text-left"
-        >
-          <p className="font-display text-xs sm:text-sm uppercase tracking-[0.28em] text-[#f5a623]">
+        <div className="w-full lg:w-[44%] text-center lg:text-left">
+          <motion.p
+            {...fadeSlideLeft(0.02)}
+            className="font-display text-xs sm:text-sm uppercase tracking-[0.28em] text-[#f5a623]"
+          >
             TODAY ON THE SLATE • THE REAL TASTE OF KOCHI
-          </p>
+          </motion.p>
 
-          <h2 className="mt-2 font-display flex items-baseline justify-center lg:justify-start gap-3 sm:gap-4 text-6xl sm:text-7xl lg:text-8xl xl:text-[110px] font-extrabold uppercase tracking-tight leading-none">
+          <motion.h2
+            {...fadeSlideLeft(0.08)}
+            className="mt-2 font-display flex items-baseline justify-center lg:justify-start gap-3 sm:gap-4 text-6xl sm:text-7xl lg:text-8xl xl:text-[110px] font-extrabold uppercase tracking-tight leading-none"
+          >
             <span className="outline-text-white [-webkit-text-stroke-width:1.8px] md:[-webkit-text-stroke-width:2.8px] drop-shadow-[0_6px_18px_rgba(0,0,0,0.75)]">
               OUR
             </span>
             <span className="text-white drop-shadow-[0_6px_22px_rgba(0,0,0,0.85)]">
               MENU
             </span>
-          </h2>
+          </motion.h2>
 
           {/* Headline */}
-          <p className="mt-4 sm:mt-5 font-['Playfair_Display',Georgia,serif] italic text-base sm:text-lg lg:text-xl xl:text-[22px] font-medium leading-snug tracking-wide text-white/95 drop-shadow-[0_4px_14px_rgba(0,0,0,0.8)]">
+          <motion.p
+            {...fadeSlideLeft(0.14)}
+            className="mt-4 sm:mt-5 font-['Playfair_Display',Georgia,serif] italic text-base sm:text-lg lg:text-xl xl:text-[22px] font-medium leading-snug tracking-wide text-white/95 drop-shadow-[0_4px_14px_rgba(0,0,0,0.8)]"
+          >
             Where Every Flavour Leaves A Memory.
-          </p>
+          </motion.p>
 
-          <div className="mt-4 mx-auto lg:mx-0 h-[2px] w-16 bg-[#f5a623]/80" />
+          <motion.div
+            {...fadeSlideLeft(0.18)}
+            className="mt-4 mx-auto lg:mx-0 h-[2px] w-16 bg-[#f5a623]/80"
+          />
 
-          <p className="mt-4 max-w-md mx-auto lg:mx-0 text-xs sm:text-sm lg:text-base leading-relaxed text-neutral-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          <motion.p
+            {...fadeSlideLeft(0.22)}
+            className="mt-4 max-w-md mx-auto lg:mx-0 text-xs sm:text-sm lg:text-base leading-relaxed text-neutral-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
+          >
             At Ila Kochi, every dish is a tribute to Kerala’s culinary roots—slow-roasted
             masalas, fresh daily catch, and comforting classics that taste just like home.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         {/* RIGHT COLUMN: Hanging Chalk Menu Board Sized Cleanly Inside Viewport (Reduced Width on Mobile) */}
         <div className="w-full lg:w-[56%] flex flex-col items-center lg:items-end justify-center">
           <div className="w-[82%] max-w-[330px] sm:w-[74%] sm:max-w-[440px] lg:w-full lg:max-w-[540px] xl:max-w-[590px] flex flex-col items-center">
             {/* Wall Hook Nail + V-Shaped Hanging Wire */}
-            <div className="relative z-20 -mb-1.5 flex flex-col items-center">
+            <motion.div
+              {...fadeSlideDown(0.05, 14)}
+              className="relative z-20 -mb-1.5 flex flex-col items-center"
+            >
               <div className="h-3 w-3 rounded-full border border-[#d6b36a]/80 bg-gradient-to-br from-[#f5d07a] to-[#7c5c22] shadow-[0_3px_8px_rgba(0,0,0,0.9)]" />
               <svg
                 viewBox="0 0 260 44"
@@ -361,14 +374,14 @@ export default function ChalkMenuBoardSection() {
                   strokeWidth="2"
                 />
               </svg>
-            </div>
+            </motion.div>
 
             {/* HANGING CREAM WOODEN CHALKBOARD FRAME */}
             <motion.div
-              initial={{ opacity: 0, y: 24, rotate: -0.6 }}
-              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 28, scale: 0.96, rotate: -0.8 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+              viewport={VIEWPORT_IN_OUT}
+              transition={{ duration: 0.65, ease: EASE_SMOOTH }}
               className="w-full rounded-[4px] bg-gradient-to-br from-[#f2efe8] via-[#e4e0d5] to-[#cbc6ba] p-1.5 sm:p-2.5 lg:p-3 shadow-[0_32px_80px_rgba(0,0,0,0.94),0_14px_30px_rgba(0,0,0,0.88)] ring-1 ring-black/60"
             >
               {/* Inner Frame Bevel Trim */}
@@ -385,7 +398,10 @@ export default function ChalkMenuBoardSection() {
                   <ChalkDoodlesLayer />
 
                   {/* BOARD HEADER: ഇല KOCHI */}
-                  <div className="relative z-10 flex items-center justify-center mb-2.5 sm:mb-4">
+                  <motion.div
+                    {...fadeScaleIn(0.08, 0.92)}
+                    className="relative z-10 flex items-center justify-center mb-2.5 sm:mb-4"
+                  >
                     <div className="flex items-center justify-center gap-2 sm:gap-4">
                       <span
                         className="font-[family-name:var(--font-malayalam-old)] text-xl sm:text-3xl lg:text-[38px] font-bold tracking-normal text-[#cce7ec] select-none"
@@ -399,14 +415,14 @@ export default function ChalkMenuBoardSection() {
                         KOCHI
                       </span>
                     </div>
-                  </div>
+                  </motion.div>
 
                   {/* ALWAYS TWO-COLUMN CHALKBOARD BODY (Mobile + Desktop) */}
                   <div className="relative z-10 grid grid-cols-2 gap-x-2 sm:gap-x-5 lg:gap-x-7">
                     {/* LEFT COLUMN */}
                     <div className="flex flex-col min-w-0">
                       {/* TAWA Specials */}
-                      <div>
+                      <motion.div {...fadeSlideUp(0.08, 16)}>
                         <div className="inline-flex items-baseline gap-1 sm:gap-1.5 border-b border-[#e8ecd8]/60 pb-0.5 mb-1">
                           <span className="chalk-hand text-[11px] sm:text-base lg:text-lg tracking-wider text-[#f3f3ed] uppercase">
                             TAWA
@@ -426,10 +442,10 @@ export default function ChalkMenuBoardSection() {
                             </li>
                           ))}
                         </ul>
-                      </div>
+                      </motion.div>
 
                       {/* TAWA FRY + Hand-Drawn Chalk Brace & AS PER SIZE */}
-                      <div className="mt-2 sm:mt-3">
+                      <motion.div {...fadeSlideUp(0.14, 16)} className="mt-2 sm:mt-3">
                         <div className="inline-block border-b sm:border-b-2 border-double border-[#f2a8bc]/75 pb-0.5 mb-1">
                           <span className="chalk-hand text-[11px] sm:text-base lg:text-lg tracking-[0.08em] text-[#f2a8bc] uppercase">
                             TAWA FRY
@@ -471,10 +487,10 @@ export default function ChalkMenuBoardSection() {
                             </div>
                           </div>
                         </div>
-                      </div>
+                      </motion.div>
 
                       {/* LOWER LEFT SPECIALTIES */}
-                      <ul className="mt-2 sm:mt-3 space-y-[1px] sm:space-y-0.5 pl-0.5">
+                      <motion.ul {...fadeSlideUp(0.2, 16)} className="mt-2 sm:mt-3 space-y-[1px] sm:space-y-0.5 pl-0.5">
                         {LEFT_CURRY_ITEMS.map((item) => (
                           <li
                             key={item.name}
@@ -484,13 +500,13 @@ export default function ChalkMenuBoardSection() {
                             {item.name}
                           </li>
                         ))}
-                      </ul>
+                      </motion.ul>
                     </div>
 
                     {/* RIGHT COLUMN */}
                     <div className="flex flex-col min-w-0">
                       {/* MAIN Course. */}
-                      <div>
+                      <motion.div {...fadeSlideUp(0.1, 16)}>
                         <div className="inline-flex items-baseline gap-1 sm:gap-1.5 border-b border-[#cce5ea]/65 pb-0.5 mb-1">
                           <span className="chalk-hand text-[11px] sm:text-base lg:text-lg tracking-wider text-[#f3f3ed] uppercase">
                             MAIN
@@ -510,10 +526,10 @@ export default function ChalkMenuBoardSection() {
                             </li>
                           ))}
                         </ul>
-                      </div>
+                      </motion.div>
 
                       {/* NIGHT SPECIAL - LIVE */}
-                      <div className="mt-2 sm:mt-3">
+                      <motion.div {...fadeSlideUp(0.16, 16)} className="mt-2 sm:mt-3">
                         <div className="inline-flex items-baseline gap-1 pb-0.5 mb-1 whitespace-nowrap">
                           <span className="chalk-hand border-b border-[#c8e4ea]/70 text-[10px] sm:text-[15px] lg:text-[17px] tracking-normal sm:tracking-wider text-[#c8e4ea] uppercase">
                             NIGHT SPECIAL -
@@ -533,10 +549,10 @@ export default function ChalkMenuBoardSection() {
                             </li>
                           ))}
                         </ul>
-                      </div>
+                      </motion.div>
 
                       {/* BREADS */}
-                      <div className="mt-2.5 sm:mt-4 pl-2 sm:pl-6 lg:pl-8">
+                      <motion.div {...fadeSlideUp(0.22, 16)} className="mt-2.5 sm:mt-4 pl-2 sm:pl-6 lg:pl-8">
                         <div className="inline-block border-b border-[#d4d0e6]/70 pb-0.5 mb-1">
                           <span className="chalk-hand text-[11px] sm:text-base lg:text-lg tracking-[0.1em] text-[#d4d0e6] uppercase">
                             BREADS
@@ -553,10 +569,10 @@ export default function ChalkMenuBoardSection() {
                             </li>
                           ))}
                         </ul>
-                      </div>
+                      </motion.div>
 
                       {/* Bottom Right: പായസം */}
-                      <div className="mt-2.5 sm:mt-auto pt-1.5 sm:pt-2 pl-1 sm:pl-3">
+                      <motion.div {...fadeSlideUp(0.26, 14)} className="mt-2.5 sm:mt-auto pt-1.5 sm:pt-2 pl-1 sm:pl-3">
                         <div className="inline-flex items-baseline gap-1 border-b border-[#bde1e8]/65 pb-0.5">
                           <span className="chalk-hand text-xs sm:text-base text-[#bde1e8]">“</span>
                           <span
@@ -569,7 +585,7 @@ export default function ChalkMenuBoardSection() {
                             പായസം
                           </span>
                         </div>
-                      </div>
+                      </motion.div>
                     </div>
                   </div>
                 </div>

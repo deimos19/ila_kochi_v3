@@ -15,8 +15,9 @@ export default function CoimbatoreBannerSection() {
   const lineTwoX = useTransform(scrollYProgress, [0, 0.5, 1], ["45%", "0%", "-45%"]);
   const textOpacity = useTransform(scrollYProgress, [0.02, 0.2, 0.8, 0.98], [0.2, 1, 1, 0.2]);
 
-  // Subtle depth zoom on full-width Coimbatore landscape background
+  // Subtle depth zoom + IN/OUT opacity fade on full-width Coimbatore landscape background
   const bgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1, 1.06]);
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.25, 1, 1, 0.25]);
 
   // Dynamic bottom curve: flat at bottom edge before rising cleanly as the logo pushes up at scroll center,
   // then relaxes back flat down as scroll continues past center
@@ -47,7 +48,7 @@ export default function CoimbatoreBannerSection() {
     >
       {/* FULL-WIDTH SCREEN COIMBATORE LANDSCAPE PHOTOGRAPH BACKGROUND */}
       <motion.div
-        style={{ scale: bgScale }}
+        style={{ scale: bgScale, opacity: bgOpacity }}
         className="pointer-events-none absolute inset-0 z-0 h-full w-full"
       >
         <img

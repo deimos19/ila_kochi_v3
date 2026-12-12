@@ -1,5 +1,7 @@
+import { motion } from "framer-motion";
 import { Phone, Mail, Navigation, MapPin } from "lucide-react";
 import { RESTAURANT_INFO } from "../data/restaurantData";
+import { fadeSlideLeft, fadeSlideRight, fadeSlideUp } from "../utils/motionPresets";
 
 const GOOGLE_MAPS_EMBED_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.7488092617614!2d76.3142699!3d10.0375751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080d90ecea7d77%3A0x792586086d39bcff!2sIla%20kochi%20restaurant!5e0!3m2!1sen!2sin!4v1796972736643!5m2!1sen!2sin";
@@ -27,7 +29,10 @@ export default function FooterSection() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-14 xl:px-20 pt-10 sm:pt-12 pb-8">
         {/* TOP HORIZONTAL BAND: Center-Aligned White Swiggy & Zomato Logos */}
-        <div className="flex flex-col items-center justify-center border-b border-white/15 pb-8 sm:pb-10">
+        <motion.div
+          {...fadeSlideUp(0.04)}
+          className="flex flex-col items-center justify-center border-b border-white/15 pb-8 sm:pb-10"
+        >
           <span className="font-display text-[11px] uppercase tracking-[0.28em] text-zinc-400">
             Order Online Across Kochi
           </span>
@@ -65,12 +70,15 @@ export default function FooterSection() {
               />
             </a>
           </div>
-        </div>
+        </motion.div>
 
-        {/* MAIN FOOTER BODY: Borderless Center-Aligned Contact Left + Green & White Map Right */}
+        {/* MAIN FOOTER BODY: Borderless Center-Aligned Contact Left + Monochrome Dark Map Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-10 py-10 border-b border-white/15">
           {/* LEFT COLUMN: Clean Center-Aligned Contact Details (No Visible Box Container) */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center text-center py-2">
+          <motion.div
+            {...fadeSlideLeft(0.08)}
+            className="lg:col-span-5 flex flex-col items-center justify-center text-center py-2"
+          >
             <span className="font-display text-[11px] uppercase tracking-[0.26em] text-zinc-400">
               Contact &amp; Visit
             </span>
@@ -136,10 +144,13 @@ export default function FooterSection() {
                 WhatsApp
               </a>
             </div>
-          </div>
+          </motion.div>
 
           {/* RIGHT COLUMN: Monochrome Dark-Mode Embedded Google Map (White Lettering & White Pointer) */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-3">
+          <motion.div
+            {...fadeSlideRight(0.1)}
+            className="lg:col-span-7 flex flex-col justify-between gap-3"
+          >
             <div className="relative h-[250px] sm:h-[290px] w-full overflow-hidden rounded-2xl border border-white/25 bg-[#0d0e11]">
               <iframe
                 title="ILA Kochi Restaurant Location Map"
@@ -170,11 +181,14 @@ export default function FooterSection() {
             <p className="text-center lg:text-left text-xs leading-relaxed text-zinc-400">
               {RESTAURANT_INFO.addressPlaceholderEn}
             </p>
-          </div>
+          </motion.div>
         </div>
 
         {/* BOTTOM COPYRIGHT BAR */}
-        <div className="pt-6 text-center text-xs tracking-wide text-zinc-400">
+        <motion.div
+          {...fadeSlideUp(0.12, 14)}
+          className="pt-6 text-center text-xs tracking-wide text-zinc-400"
+        >
           Copyright 2026 - Ilakochi All Right Reserved | Powered by{" "}
           <a
             href="https://ryphtech.in"
@@ -184,7 +198,7 @@ export default function FooterSection() {
           >
             Ryphtech
           </a>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

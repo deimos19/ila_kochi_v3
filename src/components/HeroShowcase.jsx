@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, Share2, Instagram, MapPin, MessageCircle } from "lucide-react";
 import { RESTAURANT_INFO } from "../data/restaurantData";
+import { EASE_SMOOTH } from "../utils/motionPresets";
 
 export default function HeroShowcase({
   slides,
@@ -17,8 +18,25 @@ export default function HeroShowcase({
   onExploreAbout,
   onExploreTawa,
 }) {
+  const heroRef = useRef(null);
   const [sharedNotice, setSharedNotice] = useState(false);
   const slide = slides[currentIndex];
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Bidirectional scroll-out / scroll-back-in transforms for Hero components
+  const headerScrollOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
+  const headerScrollY = useTransform(scrollYProgress, [0, 0.45], [0, -24]);
+  const leftScrollOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+  const leftScrollX = useTransform(scrollYProgress, [0, 0.65], [0, -48]);
+  const dishScrollOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
+  const dishScrollScale = useTransform(scrollYProgress, [0, 0.72], [1, 0.88]);
+  const dishScrollY = useTransform(scrollYProgress, [0, 0.72], [0, -36]);
+  const bottomScrollOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const bottomScrollY = useTransform(scrollYProgress, [0, 0.5], [0, 22]);
 
   const handleShare = async () => {
     const shareData = {
@@ -45,6 +63,7 @@ export default function HeroShowcase({
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       onMouseEnter={() => onPauseChange(true)}
       onMouseLeave={() => onPauseChange(false)}
@@ -67,7 +86,13 @@ export default function HeroShowcase({
       />
 
       {/* TOP HEADER ROW: Editorial Quick Links on Left, Centered ILA Kochi Logo, Hamburger Reserved Top-Right */}
-      <div className="relative z-30 grid w-full shrink-0 grid-cols-3 items-start">
+      <motion.div
+        style={{ opacity: headerScrollOpacity, y: headerScrollY }}
+        initial={{ opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: EASE_SMOOTH }}
+        className="relative z-30 grid w-full shrink-0 grid-cols-3 items-start"
+      >
         {/* Top-Left Vertical-Bar Quick Links (adapted from editorial reference) */}
         <div className="flex items-start gap-2.5 pt-1">
           <span className="mt-0.5 h-10 w-[2px] bg-[#f5a623]" aria-hidden="true" />
@@ -113,10 +138,13 @@ export default function HeroShowcase({
 
         {/* Right spacer matching fixed top-right circular hamburger */}
         <div aria-hidden="true" />
-      </div>
+      </motion.div>
 
       {/* Dish Visuals (Mobile: upper-middle centered, attached left & enlarged so heading overlaps top and bottom touches description; Desktop: right side untouched) */}
-      <div className="pointer-events-none absolute top-[42%] -translate-y-1/2 left-[-10%] sm:left-[-6%] w-[106vw] sm:w-[96vw] z-[15] flex items-center justify-start lg:inset-y-0 lg:top-0 lg:translate-y-0 lg:left-auto lg:right-0 lg:w-[54vw] xl:w-[56vw] lg:justify-center">
+      <motion.div
+        style={{ opacity: dishScrollOpacity, scale: dishScrollScale, y: dishScrollY }}
+        className="pointer-events-none absolute top-[42%] -translate-y-1/2 left-[-10%] sm:left-[-6%] w-[106vw] sm:w-[96vw] z-[15] flex items-center justify-start lg:inset-y-0 lg:top-0 lg:translate-y-0 lg:left-auto lg:right-0 lg:w-[54vw] xl:w-[56vw] lg:justify-center"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.id}
@@ -137,7 +165,7 @@ export default function HeroShowcase({
             />
           </motion.div>
         </AnimatePresence>
-      </div>
+      </motion.div>
 
       {/* Mobile-only subtle top & bottom scrim keeping top heading & bottom copy sharp while dish stays vibrant in center */}
       <div
@@ -146,7 +174,13 @@ export default function HeroShowcase({
       />
 
       {/* MAIN EDITORIAL STAGE (Left Top Headline + Italic Flourish + Left-Bordered Description) */}
-      <div className="relative z-20 flex w-full flex-1 min-h-0 items-start lg:items-center pt-2 sm:pt-3 lg:pt-0">
+      <motion.div
+        style={{ opacity: leftScrollOpacity, x: leftScrollX }}
+        initial={{ opacity: 0, x: -24 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.7, delay: 0.08, ease: EASE_SMOOTH }}
+        className="relative z-20 flex w-full flex-1 min-h-0 items-start lg:items-center pt-2 sm:pt-3 lg:pt-0"
+      >
         <div className="flex w-full lg:w-[53%] h-full lg:h-auto flex-col items-start justify-between text-left lg:pr-6 py-2 min-h-0">
           {/* Top-Left Slide Counter + Bold English Hero Title + Italic Accent (min-h ensures description heading meets enlarged mobile dish) */}
           <div className="w-full min-h-[50vh] sm:min-h-[52vh] lg:min-h-0">
@@ -223,7 +257,7 @@ export default function HeroShowcase({
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Subtle Bottom Fade for Crisp Bottom Bar Legibility */}
       <div
@@ -232,7 +266,13 @@ export default function HeroShowcase({
       />
 
       {/* BOTTOM ANCHOR ROW: Socials + EN|ML on Left, ILA Kochi Seal Ribbon + Thin Line Arrows on Right */}
-      <div className="relative z-30 w-full shrink-0 pt-2">
+      <motion.div
+        style={{ opacity: bottomScrollOpacity, y: bottomScrollY }}
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.14, ease: EASE_SMOOTH }}
+        className="relative z-30 w-full shrink-0 pt-2"
+      >
         <div className="flex items-end justify-between">
           {/* Bottom-Left: Social Icons + Language Toggle */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
@@ -345,7 +385,7 @@ export default function HeroShowcase({
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

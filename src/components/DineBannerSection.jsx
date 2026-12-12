@@ -18,6 +18,8 @@ export default function DineBannerSection() {
   const leftLeafX = useTransform(scrollYProgress, [0, 0.38, 0.62, 1], ["-85%", "0%", "0%", "-105%"]);
   const rightLeafX = useTransform(scrollYProgress, [0, 0.38, 0.62, 1], ["85%", "0%", "0%", "105%"]);
   const leafOpacity = useTransform(scrollYProgress, [0, 0.2, 0.78, 1], [0, 1, 1, 0]);
+  const bgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1, 1.08]);
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.25, 1, 1, 0.25]);
 
   return (
     <section
@@ -26,8 +28,9 @@ export default function DineBannerSection() {
       aria-label="Where Kochi Loves to Dine"
       className="relative flex aspect-[3/4] sm:aspect-auto sm:h-[460px] md:h-[540px] lg:h-[600px] w-full items-stretch justify-between overflow-hidden bg-black p-0 m-0"
     >
-      {/* Courtyard Photo Background */}
-      <img
+      {/* Courtyard Photo Background with continuous scroll-in & scroll-out depth */}
+      <motion.img
+        style={{ scale: bgScale, opacity: bgOpacity }}
         src="/images/ila-courtyard-bg.jpg"
         alt="ILA Kochi Kitchen courtyard entrance"
         loading="lazy"
