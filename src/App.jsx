@@ -41,8 +41,9 @@ function HomePage() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.05,
       smoothWheel: true,
+      syncTouch: false,
     });
     lenisRef.current = lenis;
 

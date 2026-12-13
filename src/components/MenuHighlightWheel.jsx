@@ -58,7 +58,7 @@ export default function MenuHighlightWheel({ dishes, lang }) {
     <section
       id="menu-highlight"
       aria-label="Tawa Specials Showcase"
-      className="relative flex h-[100dvh] min-h-[680px] w-full flex-col justify-end lg:justify-center overflow-hidden bg-[#0b0b0c] border-t border-white/10 px-6 pb-8 pt-6 sm:px-12 md:px-16 lg:pl-24 lg:pr-14 xl:pl-32"
+      className="relative flex h-[100svh] min-h-[660px] lg:h-[100dvh] w-full flex-col justify-end lg:justify-center overflow-hidden bg-[#0b0b0c] border-t border-white/10 px-6 pb-8 pt-6 sm:px-12 md:px-16 lg:pl-24 lg:pr-14 xl:pl-32"
     >
       {/* Hero Banana Leaf Background Image */}
       <img

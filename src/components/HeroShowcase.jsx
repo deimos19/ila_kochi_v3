@@ -67,7 +67,7 @@ export default function HeroShowcase({
       id="hero"
       onMouseEnter={() => onPauseChange(true)}
       onMouseLeave={() => onPauseChange(false)}
-      className="relative flex min-h-[100dvh] lg:h-[100dvh] lg:min-h-[680px] w-full flex-col justify-between overflow-hidden bg-[#0b0b0c] pt-5 sm:pt-6 pb-5 sm:pb-6 px-5 sm:px-10 md:px-14"
+      className="relative flex min-h-[100svh] lg:h-[100dvh] lg:min-h-[680px] w-full flex-col justify-between overflow-hidden bg-[#0b0b0c] pt-5 sm:pt-6 pb-5 sm:pb-6 px-5 sm:px-10 md:px-14"
     >
       {/* Existing Banana Leaf (Vazhayila) Hero Background + Moody Dark Overlay */}
       <img

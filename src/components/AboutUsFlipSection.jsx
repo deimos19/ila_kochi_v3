@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowLeft, Star, MapPin, ExternalLink } from "lucide-react";
 import { RESTAURANT_INFO } from "../data/restaurantData";
-import { fadeScaleIn, fadeSlideLeft, fadeSlideUp } from "../utils/motionPresets";
+import { fadeSlideLeft, fadeSlideUp } from "../utils/motionPresets";
 
 const START_DATE = new Date(2022, 8, 1, 0, 0, 0); // Sept 1, 2022
 
@@ -83,22 +83,23 @@ export default function AboutUsFlipSection() {
     <section
       id="about"
       aria-label="About Us — ILA Kochi"
-      className="relative w-full min-h-[100dvh] bg-[#09090b] overflow-hidden"
+      className="relative w-full min-h-[100svh] lg:min-h-[100dvh] bg-[#09090b] overflow-hidden"
       style={{ perspective: "2400px" }}
     >
-      {/* 3D Full-Screen Page Container */}
+      {/* 3D Full-Screen Page Container (only engage 3D transform when flipped so mobile GPU scrolling stays flicker-free) */}
       <div
-        className="relative w-full min-h-[100dvh] transition-transform duration-[900ms] ease-[cubic-bezier(0.64,0.04,0.35,1)]"
-        style={{
-          transformStyle: "preserve-3d",
-          transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
-        }}
+        className="relative w-full min-h-[100svh] lg:min-h-[100dvh] transition-transform duration-[900ms] ease-[cubic-bezier(0.64,0.04,0.35,1)]"
+        style={
+          isFlipped
+            ? { transformStyle: "preserve-3d", transform: "rotateY(180deg)" }
+            : { transformStyle: "preserve-3d" }
+        }
       >
         {/* ================= FRONT FACE: WHITE CHALK SKETCH ON TEXTURED CHALKBOARD ================= */}
         <div
           className={`${
             isFlipped ? "absolute inset-0" : "relative"
-          } flex min-h-[100dvh] w-full flex-col justify-between chalkboard-surface text-white`}
+          } flex min-h-[100svh] lg:min-h-[100dvh] w-full flex-col justify-between chalkboard-surface text-white`}
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -109,24 +110,19 @@ export default function AboutUsFlipSection() {
           {/* Tiny Compact Grey & White Chalkboard Grain Overlay */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 chalkboard-grain opacity-90" />
 
-          {/* Mobile & Desktop Sketch Backdrop with subtle zoom-in / fade-out on scroll */}
-          <motion.div
-            {...fadeScaleIn(0, 1.04)}
-            className="pointer-events-none absolute inset-0"
-          >
-            <img
-              src="/images/about_us_mobile.png"
-              alt="Fort Kochi waterfront heritage sketch for mobile"
-              loading="lazy"
-              className="pointer-events-none absolute inset-0 block lg:hidden h-full w-full object-cover object-center select-none"
-            />
-            <img
-              src="/images/about_us_desktop.png"
-              alt="Fort Kochi Chinese fishing nets and waterfront heritage sketch"
-              loading="lazy"
-              className="pointer-events-none absolute inset-0 hidden lg:block h-full w-full object-cover object-center select-none"
-            />
-          </motion.div>
+          {/* Mobile & Desktop Sketch Backdrop kept GPU-stable without viewport opacity/scale toggling */}
+          <img
+            src="/images/about_us_mobile.png"
+            alt="Fort Kochi waterfront heritage sketch for mobile"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 block lg:hidden h-full w-full object-cover object-center select-none"
+          />
+          <img
+            src="/images/about_us_desktop.png"
+            alt="Fort Kochi Chinese fishing nets and waterfront heritage sketch"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 hidden lg:block h-full w-full object-cover object-center select-none"
+          />
 
           {/* Subtle Dark Top & Bottom Edge Gradients for Crisp Readability */}
           <div
@@ -179,7 +175,7 @@ export default function AboutUsFlipSection() {
                 href={RESTAURANT_INFO.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex flex-col justify-between rounded-lg sm:rounded-xl border border-white/20 bg-white/[0.06] p-2 sm:p-4 shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-md transition-colors hover:bg-white/[0.11] hover:border-[#f5a623]/65"
+                className="group flex flex-col justify-between rounded-lg sm:rounded-xl border border-white/20 bg-[#121316]/88 sm:bg-white/[0.06] p-2 sm:p-4 shadow-[0_8px_28px_rgba(0,0,0,0.4)] sm:backdrop-blur-md transition-colors hover:bg-white/[0.11] hover:border-[#f5a623]/65"
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-neutral-300">
@@ -212,7 +208,7 @@ export default function AboutUsFlipSection() {
                 href={RESTAURANT_INFO.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex flex-col justify-between rounded-lg sm:rounded-xl border border-white/20 bg-white/[0.06] p-2 sm:p-4 shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-md transition-colors hover:bg-white/[0.11] hover:border-[#f5a623]/65"
+                className="group flex flex-col justify-between rounded-lg sm:rounded-xl border border-white/20 bg-[#121316]/88 sm:bg-white/[0.06] p-2 sm:p-4 shadow-[0_8px_28px_rgba(0,0,0,0.4)] sm:backdrop-blur-md transition-colors hover:bg-white/[0.11] hover:border-[#f5a623]/65"
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="inline-flex items-center gap-1 text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#f5a623]">
@@ -229,7 +225,7 @@ export default function AboutUsFlipSection() {
               {/* Card 3: Serving Since Sept 2022 + Live Running Experience & Analog Second-Hand Clock */}
               <motion.div
                 {...fadeSlideUp(0.19)}
-                className="flex flex-col justify-between rounded-lg sm:rounded-xl border border-white/20 bg-white/[0.06] p-2 sm:p-4 shadow-[0_8px_28px_rgba(0,0,0,0.4)] backdrop-blur-md"
+                className="flex flex-col justify-between rounded-lg sm:rounded-xl border border-white/20 bg-[#121316]/88 sm:bg-white/[0.06] p-2 sm:p-4 shadow-[0_8px_28px_rgba(0,0,0,0.4)] sm:backdrop-blur-md"
               >
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-neutral-300">
@@ -314,7 +310,7 @@ export default function AboutUsFlipSection() {
         <div
           className={`${
             isFlipped ? "relative" : "absolute inset-0"
-          } flex min-h-[100dvh] w-full flex-col justify-between thaliyola-surface text-[#241106] pb-2`}
+          } flex min-h-[100svh] lg:min-h-[100dvh] w-full flex-col justify-between thaliyola-surface text-[#241106] pb-2`}
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
