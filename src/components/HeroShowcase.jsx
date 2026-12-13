@@ -17,6 +17,7 @@ export default function HeroShowcase({
   onExploreSpecials,
   onExploreAbout,
   onExploreTawa,
+  isHeroLogoHidden = false,
 }) {
   const heroRef = useRef(null);
   const [sharedNotice, setSharedNotice] = useState(false);
@@ -123,17 +124,14 @@ export default function HeroShowcase({
 
         {/* Top-Center Stationary ILA Kochi Logo */}
         <div className="flex justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <img
-              src="/images/hero-logo-trimmed.png"
-              alt="ILA Kochi Kitchen Logo"
-              className="h-20 sm:h-24 lg:h-28 w-auto object-contain mix-blend-screen select-none"
-            />
-          </motion.div>
+          <img
+            id="hero-brand-logo"
+            src="/images/hero-logo-trimmed.png"
+            alt="ILA Kochi Kitchen Logo"
+            className={`h-20 sm:h-24 lg:h-28 w-auto object-contain mix-blend-screen select-none transition-none ${
+              isHeroLogoHidden ? "opacity-0" : "opacity-100"
+            }`}
+          />
         </div>
 
         {/* Right spacer matching fixed top-right circular hamburger */}

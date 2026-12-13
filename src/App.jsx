@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
+import SplashLoader from "./components/SplashLoader";
 import HeroShowcase from "./components/HeroShowcase";
 import VideoBannerSection from "./components/VideoBannerSection";
 import AboutUsFlipSection from "./components/AboutUsFlipSection";
@@ -24,20 +25,21 @@ function HomePage() {
   const [tray, setTray] = useState([{ ...DISHES[0], qty: 1 }]);
   const [isTrayOpen, setIsTrayOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isSplashDone, setIsSplashDone] = useState(false);
   const [toast, setToast] = useState("");
   const lenisRef = useRef(null);
 
   const copy = UI_COPY[lang];
 
   useEffect(() => {
-    if (isCarouselPaused || isTrayOpen || isSearchOpen) return undefined;
+    if (!isSplashDone || isCarouselPaused || isTrayOpen || isSearchOpen) return undefined;
 
     const timer = setInterval(() => {
       setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 4000);
 
     return () => clearInterval(timer);
-  }, [heroIndex, isCarouselPaused, isTrayOpen, isSearchOpen]);
+  }, [heroIndex, isSplashDone, isCarouselPaused, isTrayOpen, isSearchOpen]);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -133,6 +135,8 @@ function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#0b0b0c] text-white">
+      {!isSplashDone && <SplashLoader onComplete={() => setIsSplashDone(true)} />}
+
       <Navbar
         copy={copy}
         activeCategory={activeCategory}
@@ -157,6 +161,7 @@ function HomePage() {
           onExploreSpecials={() => scrollToSection("showcase-video")}
           onExploreAbout={() => scrollToSection("about")}
           onExploreTawa={() => scrollToSection("menu-highlight")}
+          isHeroLogoHidden={!isSplashDone}
         />
 
         <VideoBannerSection />
