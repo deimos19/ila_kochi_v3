@@ -6,22 +6,15 @@ import { EASE_SMOOTH, VIEWPORT_IN_OUT, fadeScaleIn, fadeSlideLeft, fadeSlideRigh
 
 const SPOTLIGHT_FRAMES = [
   {
-    id: "spotlight-1",
-    frameCode: "ILA 35MM • 01A",
-    src: "/images/spotlight-1.jpg",
-    alt: "Cinema & sports guests visiting ILA Kochi outdoor courtyard",
-    caption: "Courtyard Visits",
-  },
-  {
     id: "spotlight-2",
-    frameCode: "ILA 35MM • 02A",
+    frameCode: "ILA 35MM • 01A",
     src: "/images/spotlight-2.jpg",
     alt: "Malayalam film artists outside ILA Kochi storefront",
     caption: "Mollywood Evenings",
   },
   {
     id: "spotlight-3",
-    frameCode: "ILA 35MM • 03A",
+    frameCode: "ILA 35MM • 02A",
     src: "/images/spotlight-3.jpg",
     alt: "Celebrated actors and creators at ILA Kochi entrance",
     caption: "Star Gatherings",
@@ -377,7 +370,7 @@ export default function CelebritySpotlightSection() {
               animate={isReelPaused ? undefined : { y: ["-50%", "0%"] }}
               transition={{
                 repeat: Infinity,
-                duration: 22,
+                duration: 15,
                 ease: "linear",
               }}
               className="flex flex-col will-change-transform"

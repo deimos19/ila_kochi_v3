@@ -18,7 +18,6 @@ const SITE_IMAGES = [
   "/images/koonthal-kanthari.jpg",
   "/images/coimbatore-landscape.jpg",
   "/images/burned-brick-wall.jpg",
-  "/images/spotlight-1.jpg",
   "/images/spotlight-2.jpg",
   "/images/spotlight-3.jpg",
   "/images/swiggy-logo-white.png",
